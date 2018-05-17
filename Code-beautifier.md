@@ -14,6 +14,6 @@ On MacOS and Linux, you can compile it using the source available [here](https:/
 
 Use the following command line (in the root of the FreeFem-sources directory):
 ```
-uncrutify -c tools/.uncrutify file
+uncrutify -c tools/.uncrutify file --replace
 ```
 Where `file` is a C or C++ file (`.c`, `.cpp`, `.h`, `.hpp`, ...)
