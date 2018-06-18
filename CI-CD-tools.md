@@ -4,6 +4,105 @@ The [INRIA Jenkins server](https://ci.inria.fr/) is used for the CI/CD integrati
 
 Compilation results are displayed with badges directly in the `README.md` of `master` and `develop` branches.
 
+## Linux configuration
+
+### Ubuntu All
+```bash
+#!/bin/sh
+
+autoreconf -i \
+	&& ./configure --enable-download --enable-optim --disable-pastix --prefix=/builds/freefem-source-[develop-master] \
+	&& ./download/getall -a \
+	&& cd download/ff-petsc \
+	&& sed -i 's/--download-pastix //g' Makefile \
+	&& make petsc-slepc \
+	&& cd - \
+	&& ./reconfigure \
+	&& make -j4 \
+	&& make check \
+	&& sudo make install
+```
+
+### Ubuntu No
+```bash
+#!/bin/sh
+
+autoreconf -i \
+	&& ./configure --enable-download --enable-optim --disable-pastix --prefix=/builds/freefem-source-[develop-master] \
+	&& ./download/getall -a \
+	&& cd download/ff-petsc \
+	&& sed -i 's/--download-pastix //g' Makefile \
+	&& make petsc-slepc \
+	&& cd - \
+	&& ./reconfigure \
+	&& make -j4 \
+	&& make check \
+	&& make install
+```
+
+## Mac OS X
+
+### Mac OS X All
+```bash
+#!/bin/sh
+
+autoreconf -i \
+	&& ./configure --enable-optim --enable-download --disable-pastix --prefix=/builds/freefem-source-[develop-master] \
+	&& ./download/getall -a \
+	&& make -j4 \
+	&& make check \
+	&& sudo make install
+```
+
+### Mac OS X No
+```bash
+#!/bin/sh
+
+autoreconf -i \
+	&& ./configure --enable-optim --enable-download --disable-pastix --prefix=/builds/freefem-source-[develop-master] \
+	&& ./download/getall -a \
+	&& make -j4 \
+	&& make check
+```
+
+## Windows
+
+### Windows 64bits
+```bash
+#!C:\msys64\usr\bin\bash.exe --login
+
+source shell mingw64 && echo "SOURCED"
+
+cd /c/builds/workspace/FreeFem-source-develop-Windows7-All
+
+git clone https://github.com/FreeFem/FreeFem-sources.git -b [develop-master]
+cd FreeFem-sources
+autoreconf -i
+./configure --enable-download --disable-pastix --disable-hips
+./download/getall -a
+make
+make check
+make install
+```
+
+### Windows 32bits
+```bash
+#!C:\msys64\usr\bin\bash.exe --login
+
+source shell mingw64 && echo "SOURCED"
+
+cd /c/builds/workspace/FreeFem-source-develop-Windows7
+
+git clone https://github.com/FreeFem/FreeFem-sources.git -b [develop-master]
+cd FreeFem-sources
+autoreconf -i
+./configure --enable-download --disable-pastix --disable-hips
+./download/getall -a
+make
+make check
+make install
+```
+
 # Codacy
 
 The code style is reviewed with [Codacy](https://www.codacy.com/).
