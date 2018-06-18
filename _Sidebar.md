@@ -8,3 +8,7 @@
    - [Windows](CI-CD-Tools#windows)
  - [Codacy](CI-CD-Tools#codacy)
  - [Coverity](CI-CD-Tools#coverity)
+
+[Code beautifier](Code-beautifier)
+
+[External developers](External-developers)
