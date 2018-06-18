@@ -50,7 +50,7 @@ autoreconf -i \
 
 ### Mac OS X All
 
-OS: Apple Mac OS X 10.7 (64-bit) - CPU: 2000MHz X4 - RAM: 12288 MB
+OS: Apple Mac OS X 10.13 (64-bit) - CPU: 2000MHz X4 - RAM: 12288 MB
 
 ```bash
 #!/bin/sh
@@ -65,7 +65,7 @@ autoreconf -i \
 
 ### Mac OS X No
 
-OS: Apple Mac OS X 10.7 (64-bit) - CPU: 2000MHz X4 - RAM: 12288 MB
+OS: Apple Mac OS X 10.9 (64-bit) - CPU: 2000MHz X4 - RAM: 12288 MB
 
 ```bash
 #!/bin/sh
@@ -79,8 +79,6 @@ autoreconf -i \
 
 ## Windows
 
-### Windows 64bits
-
 OS: Windows 7 (64-bit) - CPU: 2000MHz X2 - RAM: 4096 MB
 
 ```bash
@@ -89,24 +87,6 @@ OS: Windows 7 (64-bit) - CPU: 2000MHz X2 - RAM: 4096 MB
 source shell mingw64 && echo "SOURCED"
 
 cd /c/builds/workspace/FreeFem-source-develop-Windows7-All
-
-git clone https://github.com/FreeFem/FreeFem-sources.git -b [develop-master]
-cd FreeFem-sources
-autoreconf -i
-./configure --enable-download --disable-pastix --disable-hips
-./download/getall -a
-make
-make check
-make install
-```
-
-### Windows 32bits
-```bash
-#!C:\msys64\usr\bin\bash.exe --login
-
-source shell mingw64 && echo "SOURCED"
-
-cd /c/builds/workspace/FreeFem-source-develop-Windows7
 
 git clone https://github.com/FreeFem/FreeFem-sources.git -b [develop-master]
 cd FreeFem-sources
