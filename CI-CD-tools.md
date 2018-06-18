@@ -79,7 +79,10 @@ autoreconf -i \
 
 ## Windows
 
+### 64bits
+
 OS: Windows 7 (64-bit) - CPU: 2000MHz X2 - RAM: 4096 MB
+MSYS2 64bits
 
 ```bash
 #!C:\msys64\usr\bin\bash.exe --login
@@ -89,6 +92,28 @@ source shell mingw64 && echo "SOURCED"
 cd /c/builds/workspace/FreeFem-source-develop-Windows7-All
 
 git clone https://github.com/FreeFem/FreeFem-sources.git -b [develop-master]
+cd FreeFem-sources
+autoreconf -i
+./configure --enable-download --disable-pastix --disable-hips
+./download/getall -a
+make
+make check
+make install
+```
+
+### 32bits
+
+OS: Windows 7 (64-bit) - CPU: 2000MHz X2 - RAM: 4096 MB
+MSYS2 32bits
+
+#!C:\msys32\usr\bin\bash.exe --login
+
+```bash
+source shell mingw32 && echo "SOURCED"
+
+cd /c/builds/workspace/FreeFem-source-master-Windows7-32
+
+git clone https://github.com/FreeFem/FreeFem-sources.git -b develop
 cd FreeFem-sources
 autoreconf -i
 ./configure --enable-download --disable-pastix --disable-hips
