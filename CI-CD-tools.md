@@ -7,6 +7,9 @@ Compilation results are displayed with badges directly in the `README.md` of `ma
 ## Linux configuration
 
 ### Ubuntu All
+
+OS: Ubuntu Xenial 16.04 x64 - CPU: 2000MHz X4 - RAM: 12288 MB
+
 ```bash
 #!/bin/sh
 
@@ -24,6 +27,9 @@ autoreconf -i \
 ```
 
 ### Ubuntu No
+
+OS: Ubuntu Xenial 16.04 x64 - CPU: 2000MHz X4 - RAM: 12288 MB
+
 ```bash
 #!/bin/sh
 
@@ -43,6 +49,9 @@ autoreconf -i \
 ## Mac OS X
 
 ### Mac OS X All
+
+OS: Apple Mac OS X 10.7 (64-bit) - CPU: 2000MHz X4 - RAM: 12288 MB
+
 ```bash
 #!/bin/sh
 
@@ -55,6 +64,9 @@ autoreconf -i \
 ```
 
 ### Mac OS X No
+
+OS: Apple Mac OS X 10.7 (64-bit) - CPU: 2000MHz X4 - RAM: 12288 MB
+
 ```bash
 #!/bin/sh
 
@@ -68,6 +80,9 @@ autoreconf -i \
 ## Windows
 
 ### Windows 64bits
+
+OS: Windows 7 (64-bit) - CPU: 2000MHz X2 - RAM: 4096 MB
+
 ```bash
 #!C:\msys64\usr\bin\bash.exe --login
 
