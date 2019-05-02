@@ -15,8 +15,8 @@ OS: Ubuntu Xenial 16.04 x64 - CPU: 2000MHz X4 - RAM: 12288 MB
 
 autoreconf -i \
 	&& ./configure --enable-download --enable-optim --disable-pastix --prefix=/builds/freefem-source-[develop-master] \
-	&& ./download/getall -a \
-	&& cd download/ff-petsc \
+	&& ./3rdparty/getall -a \
+	&& cd 3rdparty/ff-petsc \
 	&& sed -i 's/--download-pastix //g' Makefile \
 	&& make petsc-slepc \
 	&& cd - \
@@ -35,8 +35,8 @@ OS: Ubuntu Xenial 16.04 x64 - CPU: 2000MHz X4 - RAM: 12288 MB
 
 autoreconf -i \
 	&& ./configure --enable-download --enable-optim --disable-pastix --prefix=/builds/freefem-source-[develop-master] \
-	&& ./download/getall -a \
-	&& cd download/ff-petsc \
+	&& ./3rdparty/getall -a \
+	&& cd 3rdparty/ff-petsc \
 	&& sed -i 's/--download-pastix //g' Makefile \
 	&& make petsc-slepc \
 	&& cd - \
@@ -57,7 +57,7 @@ OS: Apple Mac OS X 10.13 (64-bit) - CPU: 2000MHz X4 - RAM: 12288 MB
 
 autoreconf -i \
 	&& ./configure --enable-optim --enable-download --disable-pastix --prefix=/builds/freefem-source-[develop-master] \
-	&& ./download/getall -a \
+	&& ./3rdparty/getall -a \
 	&& make -j4 \
 	&& make check \
 	&& sudo make install
@@ -72,7 +72,7 @@ OS: Apple Mac OS X 10.9 (64-bit) - CPU: 2000MHz X4 - RAM: 12288 MB
 
 autoreconf -i \
 	&& ./configure --enable-optim --enable-download --disable-pastix --prefix=/builds/freefem-source-[develop-master] \
-	&& ./download/getall -a \
+	&& ./3rdparty/getall -a \
 	&& make -j4 \
 	&& make check
 ```
@@ -95,7 +95,7 @@ git clone https://github.com/FreeFem/FreeFem-sources.git -b [develop-master]
 cd FreeFem-sources
 autoreconf -i
 ./configure --enable-download --disable-pastix --disable-hips
-./download/getall -a
+./3rdparty/getall -a
 make
 make check
 make install
@@ -117,7 +117,7 @@ git clone https://github.com/FreeFem/FreeFem-sources.git -b develop
 cd FreeFem-sources
 autoreconf -i
 ./configure --enable-download --disable-pastix --disable-hips
-./download/getall -a
+./3rdparty/getall -a
 make
 make check
 make install
@@ -168,7 +168,7 @@ addons:
       name: FreeFem/FreeFem-sources
       description: freefem
     notification_email: __YOUREMAIL@DOMAIN.COM__
-    build_command_prepend: autoreconf -i && ./configure --enable-download --enable-optim --disable-pastix --prefix=/builds/freefem-source-master && ./download/getall -a
+    build_command_prepend: autoreconf -i && ./configure --enable-download --enable-optim --disable-pastix --prefix=/builds/freefem-source-master && ./3rdparty/getall -a
     build_command: make
     branch_pattern: master
 ```
